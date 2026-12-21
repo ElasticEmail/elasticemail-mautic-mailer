@@ -7,7 +7,7 @@ Thanks for taking the time to contribute! This document explains how to report p
 This repository is a Mautic plugin bundle (`MauticPlugin\ElasticEmailMailerBundle`). It registers a Symfony Mailer transport factory and two transports:
 
 - `Mailer/Factory/ElasticEmailTransportFactory.php` maps the `elasticemail`, `elasticemail+api` and `elasticemail+smtp` DSN schemes to a transport.
-- `Mailer/Transport/ElasticEmailApiTransport.php` builds requests with the [Elastic Email PHP SDK](https://github.com/ElasticEmail/elasticemail-php) and sends them through the REST API v4.
+- `Mailer/Transport/ElasticEmailApiTransport.php` builds requests with the [Elastic Email PHP SDK](https://github.com/ElasticEmail/elasticemail-php) and sends them through the REST API v5.
 - `Mailer/Transport/ElasticEmailSmtpTransport.php` sends through `smtp.elasticemail.com`.
 
 If the problem is in how API requests or models are generated (for example a missing field on `EmailContent`), it belongs in the [PHP SDK](https://github.com/ElasticEmail/elasticemail-php/issues) rather than here.
@@ -46,7 +46,7 @@ Requirements: a local Mautic 5.1+ installation, PHP 8.1 or later and [Composer](
 cd /path/to/mautic/plugins
 git clone https://github.com/ElasticEmail/elasticemail-mautic-mailer.git ElasticEmailMailerBundle
 cd ..
-composer require elasticemail/elasticemail-php
+composer require "elasticemail/elasticemail-php:^5.0"
 php bin/console cache:clear
 php bin/console mautic:plugins:reload
 ```
